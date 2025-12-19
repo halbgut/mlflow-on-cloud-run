@@ -13,15 +13,15 @@ The setup uses Litestream to persist mlflow's sqlite database to GCS. That's how
 
 ## Installation
 
-1. Clone the repo
-2. Copy .env.example to .env
-2.1. Configure a GCS URL for the sqlite database (`GCS_BUCKET_URL`)
-2.2. Set your artifact path in `IMAGE_REGISTRY`
-2.2. Update `ALLOWED_HOSTS` with your region
-2.3. Generate new secrets (`MLFLOW_FLASK_SERVER_SECRET_KEY`, `ADMIN_PASSWORD`)
-2.4. Set the service account email (`SERVICE_ACCOUNT`)
-2.5. Update `REGION` and `PROJECT_ID`
-3. Run the `./build.sh` script. It will build the docker container using buildx (automatically on platform=linux/amd64), push the 
+- Clone the repo
+- Copy .env.example to .env
+    - Configure a GCS URL for the sqlite database (`GCS_BUCKET_URL`)
+    - Set your artifact path in `IMAGE_REGISTRY`
+    - Update `ALLOWED_HOSTS` with your region
+    - Generate new secrets (`MLFLOW_FLASK_SERVER_SECRET_KEY`, `ADMIN_PASSWORD`)
+    - Set the service account email (`SERVICE_ACCOUNT`)
+    - Update `REGION` and `PROJECT_ID`
+- Run the `./build.sh` script. It will build the docker container using buildx (automatically on platform=linux/amd64), push it and the create or update your cloud run service.
 
 ## Notes
 
