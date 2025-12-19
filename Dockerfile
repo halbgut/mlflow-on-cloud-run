@@ -36,7 +36,7 @@ cat > /mlflow/basic_auth.ini <<CONFIG
 admin_username=\${ADMIN_USERNAME}
 admin_password=\${ADMIN_PASSWORD}
 default_permission = READ
-database_uri = sqlite:///mlflow/data/mlflow.sqlite3
+database_uri = sqlite:////mlflow/data/mlflow.sqlite3
 authorization_function = mlflow.server.auth:authenticate_request_basic_auth
 CONFIG
 
@@ -46,7 +46,7 @@ litestream replicate &
 mlflow server \
   --host 0.0.0.0 \
   --app-name basic-auth \
-  --backend-store-uri sqlite:///mlflow/data/mlflow.sqlite3 \
+  --backend-store-uri sqlite:////mlflow/data/mlflow.sqlite3 \
   --allowed-hosts "${ALLOWED_HOSTS}"
 
 ENTRYPOINT
